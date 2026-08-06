@@ -1,0 +1,60 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] · Barbería El Estilo</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <style>
+        :root{
+            --bg:#f3ede3; --panel:#fffdf9; --ink:#1d1916; --muted:#7a6f63;
+            --dark:#15110f; --red:#b23127; --blue:#1f4e79; --gold:#c69a3f; --line:#e6dccd;
+            --serif:Georgia,"Times New Roman",serif;
+            --sans:system-ui,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+        }
+        *{box-sizing:border-box;}
+        body{background:var(--bg); color:var(--ink); font-family:var(--sans); margin:0;}
+        a{color:var(--red); text-decoration:none;}
+
+        .bs-header{background:var(--dark); color:#f3ede3;}
+        .bs-headwrap{max-width:960px; margin:0 auto; padding:18px 16px;
+            display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;}
+        .bs-brand{display:flex; align-items:center; gap:12px;
+            font-family:var(--serif); font-weight:700; font-size:25px;
+            letter-spacing:.14em; text-transform:uppercase; color:#f3ede3;}
+        .bs-brand svg{width:28px; height:28px; stroke:var(--gold); flex:none;}
+        .bs-tag{font-size:12px; letter-spacing:.22em; text-transform:uppercase; color:var(--gold);}
+        .barberpole{height:8px;
+            background:repeating-linear-gradient(45deg,var(--red) 0 14px,#ffffff 14px 28px,var(--blue) 28px 42px,#ffffff 42px 56px);}
+
+        .bs-wrap{max-width:720px; margin:34px auto; padding:0 16px;}
+
+        .bs-footer{border-top:1px solid var(--line); margin-top:44px; padding:20px 16px;
+            color:var(--muted); font-size:13px; text-align:center;}
+    </style>
+</head>
+<body>
+    <header class="bs-header">
+        <div class="bs-headwrap">
+            <div class="bs-brand">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg>
+                Barbería El Estilo
+            </div>
+            <div class="bs-tag">Asistente Virtual</div>
+        </div>
+    </header>
+    <div class="barberpole"></div>
+
+    <main role="main">
+        @RenderBody()
+    </main>
+
+    <footer class="bs-footer">
+        &copy; 2026 · Barbería El Estilo — Proyecto INF-4350 · Leidy N. Cuevas
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

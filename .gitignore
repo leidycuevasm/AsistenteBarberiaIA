@@ -1,0 +1,6 @@
+## Archivos de compilacion y temporales de .NET / Visual Studio
+bin/
+obj/
+.vs/
+*.user
+*.suo

@@ -1,0 +1,97 @@
+﻿@model AsistenteBarberiaIA.Models.PromptViewModel
+@{
+    ViewData["Title"] = "Asistente Virtual";
+}
+
+<style>
+    .bs-intro{text-align:center; margin-bottom:26px;}
+    .bs-title{font-family:var(--serif); font-weight:700; font-size:32px; margin:0 0 8px; letter-spacing:.01em; color:var(--ink);}
+    .bs-sub{color:var(--muted); font-size:16px; margin:0 0 8px;}
+    .bs-meta{color:var(--muted); font-size:12.5px; margin:0;}
+    .bs-meta strong{color:var(--ink);}
+
+    .bs-card{background:var(--panel); border:1px solid var(--line); border-radius:14px;
+        padding:26px; box-shadow:0 10px 30px rgba(30,20,10,.06);}
+    .bs-field{margin-bottom:18px;}
+    .bs-label{display:block; font-weight:600; letter-spacing:.06em; text-transform:uppercase;
+        font-size:12.5px; color:var(--ink); margin-bottom:8px;}
+    .bs-input, .bs-select{width:100%; border:1px solid var(--line); border-radius:10px;
+        padding:12px 14px; font-size:15px; font-family:inherit; background:#fff; color:var(--ink);}
+    .bs-input:focus, .bs-select:focus{outline:none; border-color:var(--gold);
+        box-shadow:0 0 0 3px rgba(198,154,63,.18);}
+    textarea.bs-input{resize:vertical; min-height:110px;}
+
+    .bs-btn{display:inline-flex; align-items:center; gap:10px; background:var(--dark); color:#f3ede3;
+        border:none; border-radius:10px; padding:13px 28px; font-family:var(--sans); font-weight:600;
+        letter-spacing:.08em; text-transform:uppercase; font-size:14px; cursor:pointer;
+        transition:background .15s, transform .05s;}
+    .bs-btn:hover{background:var(--red);}
+    .bs-btn:active{transform:translateY(1px);}
+    .bs-btn:disabled{opacity:.7; cursor:default;}
+
+    .bs-answer{margin-top:24px; background:var(--panel); border:1px solid var(--line);
+        border-left:5px solid var(--red); border-radius:12px; overflow:hidden;}
+    .bs-answer-h{background:#faf6ef; border-bottom:1px solid var(--line); padding:12px 18px;
+        font-weight:600; letter-spacing:.05em; text-transform:uppercase; font-size:12.5px; color:var(--muted);}
+    .bs-answer-b{padding:18px; white-space:pre-wrap; line-height:1.6; font-size:15px;}
+    .bs-error{margin-top:22px; background:#fdecea; border:1px solid #f5c6c2; color:#9b2c22;
+        border-radius:10px; padding:14px 16px;}
+</style>
+
+<div class="bs-wrap">
+    <div class="bs-intro">
+        <h1 class="bs-title">Pregúntale a nuestro asistente</h1>
+        <p class="bs-sub">Cortes, barba, precios, citas y horarios — respuesta al instante.</p>
+        <p class="bs-meta">Modelo: <strong>@Model.Model</strong> · Servidor: <strong>@Model.BaseUrl</strong></p>
+    </div>
+
+    <form method="post" asp-action="Index" id="promptForm" class="bs-card">
+        <div class="bs-field">
+            <label for="selectedTechnique" class="bs-label">Técnica de prompting</label>
+            <select id="selectedTechnique" name="selectedTechnique" class="bs-select">
+                @foreach (var technique in Model.AvailableTechniques)
+                {
+                    if (technique == Model.SelectedTechnique)
+                    {
+                        <option value="@technique" selected>@technique</option>
+                    }
+                    else
+                    {
+                        <option value="@technique">@technique</option>
+                    }
+                }
+            </select>
+        </div>
+
+        <div class="bs-field">
+            <label for="query" class="bs-label">Pregunta del cliente</label>
+            <textarea id="query" name="query" class="bs-input" rows="4"
+                      placeholder="Ej: ¿Cuánto cuesta un corte con barba?">@Model.Query</textarea>
+        </div>
+
+        <button type="submit" id="submitButton" class="bs-btn">Preguntar</button>
+    </form>
+
+    @if (!string.IsNullOrEmpty(Model.Error))
+    {
+        <div class="bs-error"><strong>Error:</strong> @Model.Error</div>
+    }
+
+    @if (!string.IsNullOrEmpty(Model.Response))
+    {
+        <div class="bs-answer">
+            <div class="bs-answer-h">Respuesta · @Model.SelectedTechnique</div>
+            <div class="bs-answer-b">@Model.Response</div>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script>
+        document.getElementById("promptForm").addEventListener("submit", function () {
+            var b = document.getElementById("submitButton");
+            b.disabled = true;
+            b.textContent = "Procesando...";
+        });
+    </script>
+}
